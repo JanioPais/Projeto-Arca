@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style/style.css">
+  <title>Adotar um Amigo - Projeto Arca</title>
+</head>
+
+<body class="adotar-body">
+
+  <nav class="navbar">
+    <a href="/pessoa/homepessoa.html" class="navbar-brand">Projeto<span>Arca</span></a>
+    <ul class="navbar-menu">
+      <li class="navbar-item"><a href="/pessoa/homepessoa.html">Home</a></li>
+      <li class="navbar-item"><a href="/pessoa/denunciar.html" style="color: #f97316; font-weight: bold;">Denunciar</a></li>
+      <li class="navbar-item"><a href="/pessoa/adotar.html">Adotar</a></li>
+      <li class="navbar-item"><a href="/pessoa/historico.html">Histórico de Denúncias e Adoções</a></li>
+      <li class="navbar-item"><a href="/pessoa/clinicasamigas.html">Clínicas Amigas</a></li>
+      <li class="navbar-item"><a href="/pessoa/sugestoes.html">Enviar Sugestões</a></li>
+      <li>
+        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <div class="adotar-container">
+      <div class="vitrine-card">
+        <div class="vitrine-header">
+          <h2>Encontre Seu Novo Companheiro</h2>
+          <p>Todos estes animais foram resgatados de situações de maus-tratos e buscam um lar responsável.</p>
+        </div>
+
+        <div class="animais-grid">
+
+          <div class="animal-item">
+            <div class="animal-foto" style="background-color: #bae6fd;">🐶 Pipoca</div>
+            <div class="animal-info">
+              <h3 class="animal-nome">Pipoca</h3>
+              <div class="animal-detalhe">Espécie: <strong>Cachorro</strong></div>
+              <div class="animal-detalhe">Idade: <strong>1 ano</strong></div>
+              <button class="btn-adotar" onclick="openAdoptionModal('Pipoca')">Pedir para adotar</button>
+            </div>
+          </div>
+
+          <div class="animal-item">
+            <div class="animal-foto" style="background-color: #fed7aa;">🐱 Mingau</div>
+            <div class="animal-info">
+              <h3 class="animal-nome">Mingau</h3>
+              <div class="animal-detalhe">Espécie: <strong>Gato</strong></div>
+              <div class="animal-detalhe">Idade: <strong>6 meses</strong></div>
+              <button class="btn-adotar" onclick="openAdoptionModal('Mingau')">Pedir para adotar</button>
+            </div>
+          </div>
+
+          <div class="animal-item">
+            <div class="animal-foto" style="background-color: #fef08a;">🐶 Mel</div>
+            <div class="animal-info">
+              <h3 class="animal-nome">Mel</h3>
+              <div class="animal-detalhe">Espécie: <strong>Cachorro</strong></div>
+              <div class="animal-detalhe">Idade: <strong>2 anos</strong></div>
+              <button class="btn-adotar" onclick="openAdoptionModal('Mel')">Pedir para adotar</button>
+            </div>
+          </div>
+
+          <div class="animal-item">
+            <div class="animal-foto" style="background-color: #cbd5e1;">🐱 Luna</div>
+            <div class="animal-info">
+              <h3 class="animal-nome">Luna</h3>
+              <div class="animal-detalhe">Espécie: <strong>Gato</strong></div>
+              <div class="animal-detalhe">Idade: <strong>1 ano e meio</strong></div>
+              <button class="btn-adotar" onclick="openAdoptionModal('Luna')">Pedir para adotar</button>
+            </div>
+          </div>
+
+          <div class="animal-item">
+            <div class="animal-foto" style="background-color: #bbf7d0;">🐶 Thor</div>
+            <div class="animal-info">
+              <h3 class="animal-nome">Thor</h3>
+              <div class="animal-detalhe">Espécie: <strong>Cachorro</strong></div>
+              <div class="animal-detalhe">Idade: <strong>3 anos</strong></div>
+              <button class="btn-adotar" onclick="openAdoptionModal('Thor')">Pedir para adotar</button>
+            </div>
+          </div>
+
+          <div class="animal-item">
+            <div class="animal-foto" style="background-color: #fbcfe8;">🐱 Simba</div>
+            <div class="animal-info">
+              <h3 class="animal-nome">Simba</h3>
+              <div class="animal-detalhe">Espécie: <strong>Gato</strong></div>
+              <div class="animal-detalhe">Idade: <strong>2 meses</strong></div>
+              <button class="btn-adotar" onclick="openAdoptionModal('Simba')">Pedir para adotar</button>
+            </div>
+          </div>
+
+          <div class="animal-item">
+            <div class="animal-foto" style="background-color: #ddd6fe;">🐶 Bob</div>
+            <div class="animal-info">
+              <h3 class="animal-nome">Bob</h3>
+              <div class="animal-detalhe">Espécie: <strong>Cachorro</strong></div>
+              <div class="animal-detalhe">Idade: <strong>4 anos</strong></div>
+              <button class="btn-adotar" onclick="openAdoptionModal('Bob')">Pedir para adotar</button>
+            </div>
+          </div>
+
+          <div class="animal-item">
+            <div class="animal-foto" style="background-color: #ccfbf1;">🐱 Amora</div>
+            <div class="animal-info">
+              <h3 class="animal-nome">Amora</h3>
+              <div class="animal-detalhe">Espécie: <strong>Gato</strong></div>
+              <div class="animal-detalhe">Idade: <strong>8 meses</strong></div>
+              <button class="btn-adotar" onclick="openAdoptionModal('Amora')">Pedir para adotar</button>
+            </div>
+          </div>
+
+          <div class="animal-item">
+            <div class="animal-foto" style="background-color: #ffedd5;">🐶 Frederico</div>
+            <div class="animal-info">
+              <h3 class="animal-nome">Frederico</h3>
+              <div class="animal-detalhe">Espécie: <strong>Cachorro</strong></div>
+              <div class="animal-detalhe">Idade: <strong>5 anos</strong></div>
+              <button class="btn-adotar" onclick="openAdoptionModal('Frederico')">Pedir para adotar</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="adoptionModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeAdoptionModal()">&times;</span>
+      <h3>Formulário de Intenção de Adoção</h3>
+      <p>Você está iniciando o pedido de adoção para: <strong id="modalAnimalNome" style="color: #f97316;"></strong></p>
+
+      <form onsubmit="submitAdoption(event)">
+        <label style="display:block; margin-bottom:5px; color:#1e293b; font-weight:bold;">Seu Nome Completo</label>
+        <input type="text" id="nomeAdotante" class="form-input" required placeholder="Ex: João Silva">
+
+        <label style="display:block; margin-bottom:5px; color:#1e293b; font-weight:bold;">Telefone / WhatsApp</label>
+        <input type="tel" id="telAdotante" class="form-input" required placeholder="Ex: (27) 99999-9999">
+
+        <label style="display:block; margin-bottom:5px; color:#1e293b; font-weight:bold;">Por que deseja adotar este pet?</label>
+        <textarea id="motivo" class="form-input" style="height: 80px; resize: none;" required placeholder="Conte um pouco sobre sua rotina..."></textarea>
+
+        <button type="submit" style="width:100%; padding:0.75rem; background-color: #16a34a; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">Enviar Pedido de Adoção</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Projeto Arca - Combate à Violência e Proteção Animal. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="/javascript/script.js"></script>
+</body>
+
+</html>

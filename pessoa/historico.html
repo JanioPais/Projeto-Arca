@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Histórico - Projeto Arca</title>
+  <link rel="stylesheet" href="/style/style.css">
+</head>
+
+<body class="history-body">
+
+  <nav class="navbar">
+    <a href="/pessoa/homepessoa.html" class="navbar-brand">Projeto<span>Arca</span></a>
+    <ul class="navbar-menu">
+      <li class="navbar-item"><a href="/pessoa/homepessoa.html">Home</a></li>
+      <li class="navbar-item"><a href="/pessoa/denunciar.html" style="color: #f97316; font-weight: bold;">Denunciar</a></li>
+      <li class="navbar-item"><a href="/pessoa/adotar.html">Adotar</a></li>
+      <li class="navbar-item"><a href="/pessoa/historico.html">Histórico de Denúncias e Adoções</a></li>
+      <li class="navbar-item"><a href="/pessoa/clinicasamigas.html">Clínicas Amigas</a></li>
+      <li class="navbar-item"><a href="/pessoa/sugestoes.html">Enviar Sugestões</a></li>
+      <li>
+        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-content history-container">
+    <div class="history-card">
+      <h2>Meu Histórico</h2>
+
+      <div class="tab-selector">
+        <button class="tab-btn active" onclick="switchTab('denuncia', this, 0)">Denúncias</button>
+        <button class="tab-btn" onclick="switchTab('adocao', this, 100)">Adoções</button>
+        <div class="glider" id="glider"></div>
+      </div>
+
+      <div class="history-content">
+        <div id="section-denuncia" class="content-section active">
+          <span class="empty-icon">📢</span>
+          <p class="empty-message">Não tem nenhuma denúncia feita.</p>
+        </div>
+
+        <div id="section-adocao" class="content-section">
+          <span class="empty-icon">🏠</span>
+          <p class="empty-message">Não tem nenhum pedido de adoção feito.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Projeto Arca - Combate à Violência e Proteção Animal. Todos os direitos reservados.</p>
+  </footer>
+
+
+  <script src="/javascript/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style/style.css">
+  <title>Registrar Denúncia - Projeto Arca</title>
+</head>
+
+<body class="home-body denuncia-body">
+
+  <nav class="navbar">
+    <a href="/pessoa/homepessoa.html" class="navbar-brand">Projeto<span>Arca</span></a>
+    <ul class="navbar-menu">
+      <li class="navbar-item"><a href="/pessoa/homepessoa.html">Home</a></li>
+      <li class="navbar-item"><a href="/pessoa/denunciar.html" style="color: var(--accent-orange); font-weight: bold;">Denunciar</a></li>
+      <li class="navbar-item"><a href="/pessoa/adotar.html">Adotar</a></li>
+      <li class="navbar-item"><a href="/pessoa/historico.html">Histórico de Denúncias e Adoções</a></li>
+      <li class="navbar-item"><a href="/pessoa/clinicasamigas.html">Clínicas Amigas</a></li>
+      <li class="navbar-item"><a href="/pessoa/sugestoes.html">Enviar Sugestões</a></li>
+      <li>
+        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-content form-wrapper">
+    <div class="denuncia-card">
+      <h2>Registrar Denúncia</h2>
+      <p>Forneça o máximo de detalhes possível. Suas informações ajudam as ONGs a agirem mais rápido.</p>
+
+      <form onsubmit="alert('Denúncia enviada com sucesso!'); window.location.href='homepessoa.html'; return false;">
+
+        <div class="input-group">
+          <label for="tipoAnimal">Tipo de Animal</label>
+          <select id="tipoAnimal" class="form-control" required>
+            <option value="">Selecione...</option>
+            <option value="cachorro">Cachorro</option>
+            <option value="gato">Gato</option>
+            <option value="cavalo">Cavalo</option>
+            <option value="silvestre">Animal Silvestre</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="endereco">Endereço do Ocorrido (Rua, Bairro, Ponto de Referência)</label>
+          <input type="text" id="endereco" class="form-control" placeholder="Ex: Rua das Flores, 123 - Perto da praça" required>
+        </div>
+
+        <div class="input-group">
+          <label for="descricao">Descrição da Situação</label>
+          <textarea id="descricao" class="form-control" placeholder="Descreva o estado do animal e os detalhes dos maus-tratos..." required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="evidencias">Anexar Fotos ou Vídeos (Opcional)</label>
+          <input type="file" id="evidencias" class="form-control" accept="image/*,video/*" multiple>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="anonimo">
+          <label for="anonimo">Desejo que minha denúncia seja anônima.</label>
+        </div>
+
+        <button type="submit" class="btn-submit" style="background-color: #16a34a;">Enviar Denúncia</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Projeto Arca - Combate à Violência e Proteção Animal. Todos os direitos reservados.</p>
+    <div class="footer-links">
+      <a href="#">Termos de Uso</a> |
+      <a href="#">Como Identificar Maus-Tratos</a> |
+      <a href="#">Suporte</a>
+    </div>
+  </footer>
+
+  <script src="/javascript/script.js"></script>
+</body>
+
+</html>

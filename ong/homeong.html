@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style/style.css">
+  <title>Painel Administrativo ONG - Projeto Arca</title>
+</head>
+
+<body class="home-body">
+
+  <nav class="navbar">
+    <a href="#" class="navbar-brand">Projeto<span>Arca</span></a>
+    <ul class="navbar-menu">
+      <li class="navbar-item"><a href="#" class="nav-active">Home</a></li>
+      <li class="navbar-item"><a href="/ong/verdenuncias.html">Ver Denúncias</a></li>
+      <li class="navbar-item"><a href="/ong/cadastraradocao.html">Cadastrar Animais</a></li>
+      <li class="navbar-item"><a href="/ong/pedidosadocao.html">Pedidos de Adoção</a></li>
+      <li class="navbar-item"><a href="/ong/analiseong.html">Análises</a></li>
+      <li class="navbar-item"><a href="/ong/colaboracao.html">Colaborações</a></li>
+      <li>
+        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <section class="hero-section" style="background: linear-gradient(135deg, #0f172a 0%, var(--primary-blue) 100%);">
+      <h1>Gestão e Resgate <span>Institucional</span></h1>
+      <p>Gerencie denúncias recebidas da comunidade, atualize a lista de animais resgatados para adoção e organize redes de apoio com colaboradores.</p>
+      <a href="/ong/cadastraradocao.html" class="btn-cta" style="background-color: #16a34a;">Cadastrar Animal para Adoção</a>
+    </section>
+
+    <section class="content-container">
+      <h2 class="section-title">Painel de Controle de Casos</h2>
+
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-badge" style="background-color: #ef4444; color: white;">Novas Denúncias</span>
+          <div class="card-body">
+            <h3 class="card-title">Casos Pendentes de Averiguação</h3>
+            <p class="card-text">Existem <strong>1 nova(s) denúncia(s)</strong> de maus-tratos reportadas na sua região. Verifique os dados, fotos e endereços enviados.</p>
+            <a href="/ong/verdenuncias.html" class="card-link" style="color: #ef4444;">Analisar Caso (1) →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-badge" style="background-color: var(--accent-yellow);">Adoções</span>
+          <div class="card-body">
+            <h3 class="card-title">Animais em Processo de Adoção</h3>
+            <p class="card-text">Há <strong>5 formulários de adoção</strong> preenchidos por cidadãos aguardando a entrevista ou triagem da sua equipe.</p>
+            <a href="/ong/pedidosadocao.html" class="card-link">Ver Candidatos →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-badge" style="background-color: var(--secondary-blue); color: white;">Parcerias</span>
+          <div class="card-body">
+            <h3 class="card-title">Mensagens de Colaboradores</h3>
+            <p class="card-text">Acesse propostas de clínicas veterinárias, lares temporários e doadores interessados em apoiar os resgates financeiramente.</p>
+            <a href="/ong/colaboracao.html" class="card-link">Ver Colaborações →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Projeto Arca - Painel de Controle Institucional. Todos os direitos reservados.</p>
+    <div class="footer-links">
+      <a href="#">Manual da ONG</a> |
+      <a href="#">Legislação de Proteção Animal</a> |
+      <a href="#">Suporte Técnico</a>
+    </div>
+  </footer>
+
+  <script src="/javascript/script.js"></script>
+</body>
+
+</html>

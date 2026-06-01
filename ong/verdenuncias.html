@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style/style.css">
+  <title>Gerenciar Denúncias - Projeto Arca (ONG)</title>
+</head>
+
+<body class="ong-body">
+
+  <nav class="navbar">
+    <a href="/ong/homeong.html" class="navbar-brand">Projeto<span>Arca</span></a>
+    <ul class="navbar-menu">
+      <li class="navbar-item"><a href="/ong/homeong.html">Home</a></li>
+      <li class="navbar-item"><a href="/ong/verdenuncias.html" style="color: #f97316; font-weight: bold;">Ver Denúncias</a></li>
+      <li class="navbar-item"><a href="/ong/cadastraradocao.html">Cadastrar Animais</a></li>
+      <li class="navbar-item"><a href="/ong/pedidosadocao.html">Pedidos de Adoção</a></li>
+      <li class="navbar-item"><a href="/ong/analiseong.html">Análises</a></li>
+      <li class="navbar-item"><a href="/ong/colaboracao.html">Colaborações</a></li>
+      <li>
+        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <div class="ong-container">
+      <div class="denuncias-card">
+        <h2>Painel de Denúncias Recebidas</h2>
+        <p>Gerencie os relatos de maus-tratos enviados pelos usuários e planeje as ações de resgate.</p>
+
+        <div class="lista-denuncias">
+          <div class="denun-item">
+            <div class="denun-info">
+              <span class="badge-pendente">Pendente</span>
+              <h3>Cachorro abandonado sem água e comida</h3>
+              <p>📍 Rua das Flores, Bairro Centro - Ponto de ref: Próximo à praça</p>
+            </div>
+            <div>
+              <button class="btn-ver-detalhes" onclick="openDenunciaModal()">Visualizar Detalhes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="denunciaModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeDenunciaModal()">&times;</span>
+      <h3>Detalhes da Denúncia</h3>
+
+      <div class="info-group"><strong>Tipo de Animal:</strong> Cachorro</div>
+      <div class="info-group"><strong>Endereço:</strong> Rua das Flores, 123, Bairro Centro - Perto da praça</div>
+      <div class="info-group"><strong>Privacidade:</strong> Anonimato solicitado pelo denunciante</div>
+
+      <div class="info-group" style="margin-top: 15px;">
+        <strong>Descrição do Caso:</strong>
+        <div class="info-descricao">
+          Há um cachorro de porte médio preso no quintal de uma casa aparentemente vazia há pelo menos 3 dias. O animal chora bastante, está visivelmente magro e não há potes de água ou comida visíveis da calçada.
+        </div>
+      </div>
+
+      <div class="info-group">
+        <strong>Evidência Anexada:</strong>
+        <div class="foto-placeholder">📷 Imagem_Denuncia_001.jpg</div>
+      </div>
+
+      <button class="btn-atender" onclick="atenderDenuncia()">Marcar como Atendido -> Enviar para Analise</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Projeto Arca - Combate à Violência e Proteção Animal. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="/javascript/script.js"></script>
+</body>
+
+</html>

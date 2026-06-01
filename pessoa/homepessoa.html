@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style/style.css">
+  <title>Portal do Protetor - Projeto Arca</title>
+</head>
+
+<body class="home-body">
+
+  <nav class="navbar">
+    <a href="#" class="navbar-brand">Projeto<span>Arca</span></a>
+    <ul class="navbar-menu">
+      <li class="navbar-item"><a href="#" class="nav-active">Home</a></li>
+      <li class="navbar-item"><a href="denunciar.html" style="color: var(--accent-orange); font-weight: bold;">Denunciar</a></li>
+      <li class="navbar-item"><a href="adotar.html">Adotar</a></li>
+      <li class="navbar-item"><a href="historico.html">Histórico de Denúncias e Adoções</a></li>
+      <li class="navbar-item"><a href="clinicasamigas.html">Clínicas Amigas</a></li>
+      <li class="navbar-item"><a href="sugestoes.html">Enviar Sugestões</a></li>
+      <li>
+        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <section class="hero-section">
+      <h1>Sua voz protege quem <span>não pode falar</span></h1>
+      <p>Seja a mudança na vida de um animal de rua ou em situação de risco. Faça denúncias seguras, acompanhe casos e encontre um novo amigo para adotar.</p>
+      <a href="/pessoa/denunciar.html" class="btn-cta" style="background-color: #16a34a;">Fazer uma Denúncia Agora</a>
+    </section>
+
+    <section class="content-container">
+      <h2 class="section-title">Como você pode ajudar hoje</h2>
+
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-badge" style="background-color: var(--accent-orange); color: white;">Urgente</span>
+          <div class="card-body">
+            <h3 class="card-title">Canais de Denúncia</h3>
+            <p class="card-text">Presenciou maus-tratos, abandono ou violência contra animais? Registre em nossa plataforma com fotos e localização para enviarmos às ONGs parceiras.</p>
+            <a href="/pessoa/denunciar.html" class="card-link">Registrar caso →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-badge" style="background-color: var(--accent-yellow);">Adoção Responsável</span>
+          <div class="card-body">
+            <h3 class="card-title">Adote um Amigo Resgatado</h3>
+            <p class="card-text">Centenas de cães e gatos recuperados de situações de violência estão à procura de um lar amoroso. Veja a lista de animais disponíveis.</p>
+            <a href="/pessoa/adotar.html" class="card-link">Ver animais →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-badge" style="background-color: var(--secondary-blue); color: white;">Transparência</span>
+          <div class="card-body">
+            <h3 class="card-title">Acompanhe seus Envios</h3>
+            <p class="card-text">Verifique o andamento de denúncias anteriores ou o status do seu processo de adoção em tempo real no seu painel de histórico.</p>
+            <a href="/pessoa/historico.html" class="card-link">Acessar histórico →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Projeto Arca - Combate à Violência e Proteção Animal. Todos os direitos reservados.</p>
+    <div class="footer-links">
+      <a href="#">Termos de Uso</a> |
+      <a href="#">Como Identificar Maus-Tratos</a> |
+      <a href="#">Suporte</a>
+    </div>
+  </footer>
+
+  <script src="/javascript/script.js"></script>
+</body>
+
+</html>

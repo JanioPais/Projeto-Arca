@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style/style.css">
+  <title>Pedidos de Adoção - Projeto Arca (ONG)</title>
+</head>
+
+<body class="ong-body">
+
+  <nav class="navbar">
+    <a href="homeong.html" class="navbar-brand">Projeto<span>Arca</span></a>
+    <ul class="navbar-menu">
+      <li class="navbar-item"><a href="homeong.html">Home</a></li>
+      <li class="navbar-item"><a href="verdenuncias.html">Ver Denúncias</a></li>
+      <li class="navbar-item"><a href="cadastraradocao.html">Cadastrar Animais</a></li>
+      <li class="navbar-item"><a href="pedidosadocao.html" style="color: #f97316; font-weight: bold;">Pedidos de Adoção</a></li>
+      <li class="navbar-item"><a href="analiseong.html">Análises</a></li>
+      <li class="navbar-item"><a href="colaboracao.html">Colaborações</a></li>
+      <li>
+        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <div class="ong-container">
+      <div class="pedidos-card">
+        <h2>Formulários de Adoção Recebidos</h2>
+        <p>Avalie o perfil dos candidatos interessados e verifique se cumprem os requisitos para adoção responsável.</p>
+
+        <div class="lista-pedidos" id="containerPedidos">
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="pedidoModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closePedidoModal()">&times;</span>
+      <h3>Formulário de Interesse</h3>
+
+      <div class="modal-sub" id="modalCandidatoInfo">
+      </div>
+
+      <div class="resposta-grupo">
+        <label>Tipo de Residência:</label>
+        <div class="resposta-texto" id="respResidencia"></div>
+      </div>
+
+      <div class="resposta-grupo">
+        <label>Possui outros animais em casa? Quais?</label>
+        <div class="resposta-texto" id="respOutrosPets"></div>
+      </div>
+
+      <div class="resposta-grupo">
+        <label>Tempo livre diário dedicado ao animal:</label>
+        <div class="resposta-texto" id="respTempo"></div>
+      </div>
+
+      <div class="resposta-grupo">
+        <label>Por que você deseja adotar este pet em específico?</label>
+        <div class="resposta-texto" id="respMotivacao"></div>
+      </div>
+
+      <div class="resposta-grupo">
+        <label>Todos os moradores estão de acordo e cientes dos custos?</label>
+        <div class="resposta-texto" id="respAcordo"></div>
+      </div>
+
+      <div class="modal-botoes">
+        <button class="btn-rejeitar" onclick="processarForm('rejeitado')">Recusar Candidato</button>
+        <button class="btn-aprovar" onclick="processarForm('aprovado')">Aprovar para Entrevista</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Projeto Arca - Combate à Violência e Proteção Animal. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="/javascript/script.js"></script>
+</body>
+
+</html>
