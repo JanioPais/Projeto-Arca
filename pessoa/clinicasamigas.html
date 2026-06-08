@@ -6,432 +6,174 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clínicas Amigas - Projeto Arca</title>
   <link rel="stylesheet" href="/style/style.css">
-  <style>
-    body.clinicas-body {
-      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%) !important;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      margin: 0;
-    }
-
-    .clinicas-container {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 3rem 1rem;
-      flex: 1;
-    }
-
-    .clinicas-card {
-      background-color: #ffffff;
-      padding: 2.5rem;
-      border-radius: 16px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-      width: 100%;
-      max-width: 900px;
-      border: 1px solid #e2e8f0;
-    }
-
-    .clinicas-card-header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    .clinicas-card-header h2 {
-      color: var(--primary-blue);
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .clinicas-card-header p {
-      color: var(--text-muted);
-      font-size: 0.97rem;
-      max-width: 580px;
-      margin: 0 auto;
-      line-height: 1.6;
-    }
-
-    .aviso-banner {
-      background-color: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 2rem;
-    }
-
-    .aviso-banner span {
-      font-size: 1.4rem;
-    }
-
-    .aviso-banner p {
-      font-size: 0.88rem;
-      color: #15803d;
-      margin: 0;
-      line-height: 1.5;
-    }
-
-    .aviso-banner strong {
-      color: #14532d;
-    }
-
-    .secao-titulo {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #94a3b8;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed #e2e8f0;
-    }
-
-    .lista-clinicas {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .clinica-item {
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 1.3rem 1.4rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .clinica-item:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-    }
-
-    .clinica-icone {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      background-color: #e0f2fe;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      flex-shrink: 0;
-    }
-
-    .clinica-info {
-      flex: 1;
-    }
-
-    .clinica-topo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 5px;
-      flex-wrap: wrap;
-    }
-
-    .clinica-nome {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin: 0;
-    }
-
-    .badge-horario {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 12px;
-    }
-
-    .badge-24h {
-      background-color: #dcfce7;
-      color: #15803d;
-    }
-
-    .badge-comercial {
-      background-color: #fef3c7;
-      color: #d97706;
-    }
-
-    .badge-beneficio {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 12px;
-      background-color: #dbeafe;
-      color: #1e40af;
-    }
-
-    .clinica-endereco {
-      font-size: 0.85rem;
-      color: #64748b;
-      margin-bottom: 5px;
-    }
-
-    .clinica-meta {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .clinica-meta span {
-      font-size: 0.83rem;
-      color: #475569;
-    }
-
-    .clinica-meta .stars {
-      color: #f59e0b;
-    }
-
-    .clinica-meta .tel {
-      color: var(--primary-blue);
-      font-weight: 700;
-    }
-
-    .clinica-beneficio {
-      margin-top: 6px;
-      font-size: 0.82rem;
-      color: #15803d;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 6px;
-      padding: 5px 10px;
-      display: inline-block;
-    }
-
-    .btn-ligar {
-      background-color: var(--primary-blue);
-      color: white;
-      border: none;
-      padding: 0.55rem 1.1rem;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: background-color 0.2s;
-      white-space: nowrap;
-    }
-
-    .btn-ligar:hover {
-      background-color: #1d4ed8;
-    }
-
-    .btn-whatsapp {
-      background-color: #16a34a;
-      color: white;
-      border: none;
-      padding: 0.55rem 1.1rem;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: background-color 0.2s;
-      white-space: nowrap;
-    }
-
-    .btn-whatsapp:hover {
-      background-color: #15803d;
-    }
-
-    .clinica-acoes {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 680px) {
-      .clinica-item {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .clinica-acoes {
-        flex-direction: row;
-        width: 100%;
-      }
-
-      .btn-ligar,
-      .btn-whatsapp {
-        flex: 1;
-        text-align: center;
-      }
-    }
-  </style>
 </head>
 
-<body class="clinicas-body">
+<body class="pagina-clinicas-amigas">
 
-  <nav class="navbar">
-    <a href="/pessoa/homepessoa.html" class="navbar-brand">Projeto<span>Arca</span></a>
-    <ul class="navbar-menu">
-      <li class="navbar-item"><a href="/pessoa/homepessoa.html">Home</a></li>
-      <li class="navbar-item"><a href="/pessoa/denunciar.html" style="color: var(--accent-orange); font-weight: bold;">Denunciar</a></li>
-      <li class="navbar-item"><a href="/pessoa/adotar.html">Adotar</a></li>
-      <li class="navbar-item"><a href="/pessoa/historico.html">Histórico de Denúncias e Adoções</a></li>
-      <li class="navbar-item"><a href="/pessoa/clinicasamigas.html" class="nav-active">Clínicas Amigas</a></li>
-      <li class="navbar-item"><a href="/pessoa/sugestoes.html">Enviar Sugestões</a></li>
+  <nav class="barra-navegacao">
+    <a href="/pessoa/homepessoa.html" class="logo-navegacao">Projeto<span>Arca</span></a>
+    <ul class="menu-navegacao">
+      <li class="item-navegacao"><a href="/pessoa/homepessoa.html">Home</a></li>
+      <li class="item-navegacao"><a href="/pessoa/denunciar.html" style="color: var(--laranja-destaque); font-weight: bold;">Denunciar</a></li>
+      <li class="item-navegacao"><a href="/pessoa/adotar.html">Adotar</a></li>
+      <li class="item-navegacao"><a href="/pessoa/historico.html">Histórico de Denúncias e Adoções</a></li>
+      <li class="item-navegacao"><a href="/pessoa/clinicasamigas.html" class="nav-ativo">Clínicas Amigas</a></li>
+      <li class="item-navegacao"><a href="/pessoa/sugestoes.html">Enviar Sugestões</a></li>
       <li>
-        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+        <button class="botao-sair" onclick="window.location.href='/index.html'">Sair</button>
       </li>
     </ul>
   </nav>
 
-  <main class="main-content">
-    <div class="clinicas-container">
-      <div class="clinicas-card">
+  <main class="area-principal">
 
-        <div class="clinicas-card-header">
+    <div class="container-clinicas-amigas">
+
+      <div class="painel-clinicas-amigas">
+
+        <div class="cabecalho-clinicas">
           <h2>Clínicas Amigas dos Animais</h2>
           <p>Estas clínicas de Serra - ES fazem parte da rede de apoio do Projeto Arca e oferecem atendimento com valores reduzidos ou gratuito para animais resgatados e de tutores em situação de vulnerabilidade.</p>
         </div>
 
-        <div class="aviso-banner">
+        <div class="banner-aviso-parceria">
           <span>💚</span>
           <p><strong>Como funciona?</strong> Ao ligar ou enviar mensagem, mencione que é parceiro do <strong>Projeto Arca</strong> para ter acesso aos benefícios especiais. Cada clínica define suas próprias condições de atendimento social.</p>
         </div>
 
-        <p class="secao-titulo">📍 Serra - ES — 6 clínicas parceiras</p>
+        <p class="subtitulo-secao-lista">📍 Serra - ES — 6 clínicas parceiras</p>
 
-        <div class="lista-clinicas">
+        <div class="lista-clinicas-amigas">
 
-          <div class="clinica-item">
-            <div class="clinica-icone">🏥</div>
-            <div class="clinica-info">
-              <div class="clinica-topo">
-                <h3 class="clinica-nome">Clínica Veterinária Feu Rosa</h3>
-                <span class="badge-horario badge-comercial">Seg–Sáb</span>
-                <span class="badge-beneficio">Desconto social</span>
+          <div class="item-clinica-amiga">
+            <div class="icone-clinica">🏥</div>
+            <div class="dados-clinica">
+              <div class="topo-clinica">
+                <h3 class="nome-clinica">Clínica Veterinária Feu Rosa</h3>
+                <span class="etiqueta-horario etiqueta-horario-comercial">Seg–Sáb</span>
+                <span class="etiqueta-beneficio">Desconto social</span>
               </div>
-              <p class="clinica-endereco">📌 R. das Malvas, 02 – Feu Rosa, Serra - ES</p>
-              <div class="clinica-meta">
-                <span class="stars">★★★★★ <strong>5,0</strong></span>
+              <p class="endereco-clinica">📌 R. das Malvas, 02 – Feu Rosa, Serra - ES</p>
+              <div class="metadados-clinica">
+                <span class="estrelas-avaliacao">★★★★★ <strong>5,0</strong></span>
                 <span>182 avaliações</span>
-                <span class="tel">📞 (27) 98847-3211</span>
+                <span class="telefone-clinica">📞 (27) 98847-3211</span>
               </div>
-              <span class="clinica-beneficio">✅ Consultas e castração com desconto para animais resgatados</span>
+              <span class="texto-beneficio-clinica">✅ Consultas e castração com desconto para animais resgatados</span>
             </div>
-            <div class="clinica-acoes">
-              <button class="btn-ligar" onclick="alert('Ligue para (27) 98847-3211 e mencione o Projeto Arca.')">Ligar Agora</button>
-              <button class="btn-whatsapp" onclick="alert('Envie mensagem para (27) 98847-3211 via WhatsApp.')">WhatsApp</button>
+            <div class="acoes-clinica-amiga">
+              <button class="botao-ligar" onclick="alert('Ligue para (27) 98847-3211 e mencione o Projeto Arca.')">Ligar Agora</button>
+              <button class="botao-whatsapp" onclick="alert('Envie mensagem para (27) 98847-3211 via WhatsApp.')">WhatsApp</button>
             </div>
           </div>
 
-          <div class="clinica-item">
-            <div class="clinica-icone">🏥</div>
-            <div class="clinica-info">
-              <div class="clinica-topo">
-                <h3 class="clinica-nome">Pet Medic Clínica Veterinária</h3>
-                <span class="badge-horario badge-24h">24 horas</span>
-                <span class="badge-beneficio">Emergência gratuita</span>
+          <div class="item-clinica-amiga">
+            <div class="icone-clinica">🏥</div>
+            <div class="dados-clinica">
+              <div class="topo-clinica">
+                <h3 class="nome-clinica">Pet Medic Clínica Veterinária</h3>
+                <span class="etiqueta-horario etiqueta-24h">24 horas</span>
+                <span class="etiqueta-beneficio">Emergência gratuita</span>
               </div>
-              <p class="clinica-endereco">📌 Av. Jacunem, 144 – Mata da Serra, Serra - ES</p>
-              <div class="clinica-meta">
-                <span class="stars">★★★★★ <strong>4,9</strong></span>
+              <p class="endereco-clinica">📌 Av. Jacunem, 144 – Mata da Serra, Serra - ES</p>
+              <div class="metadados-clinica">
+                <span class="estrelas-avaliacao">★★★★★ <strong>4,9</strong></span>
                 <span>435 avaliações</span>
-                <span class="tel">📞 (27) 99638-6576</span>
+                <span class="telefone-clinica">📞 (27) 99638-6576</span>
               </div>
-              <span class="clinica-beneficio">✅ Primeiro atendimento emergencial gratuito para animais de resgate</span>
+              <span class="texto-beneficio-clinica">✅ Primeiro atendimento emergencial gratuito para animais de resgate</span>
             </div>
-            <div class="clinica-acoes">
-              <button class="btn-ligar" onclick="alert('Ligue para (27) 99638-6576 e mencione o Projeto Arca.')">Ligar Agora</button>
-              <button class="btn-whatsapp" onclick="alert('Envie mensagem para (27) 99638-6576 via WhatsApp.')">WhatsApp</button>
+            <div class="acoes-clinica-amiga">
+              <button class="botao-ligar" onclick="alert('Ligue para (27) 99638-6576 e mencione o Projeto Arca.')">Ligar Agora</button>
+              <button class="botao-whatsapp" onclick="alert('Envie mensagem para (27) 99638-6576 via WhatsApp.')">WhatsApp</button>
             </div>
           </div>
 
-          <div class="clinica-item">
-            <div class="clinica-icone">🏥</div>
-            <div class="clinica-info">
-              <div class="clinica-topo">
-                <h3 class="clinica-nome">CEVECAP — Centro Veterinário Capixaba</h3>
-                <span class="badge-horario badge-24h">24 horas</span>
-                <span class="badge-beneficio">Desconto social</span>
+          <div class="item-clinica-amiga">
+            <div class="icone-clinica">🏥</div>
+            <div class="dados-clinica">
+              <div class="topo-clinica">
+                <h3 class="nome-clinica">CEVECAP — Centro Veterinário Capixaba</h3>
+                <span class="etiqueta-horario etiqueta-24h">24 horas</span>
+                <span class="etiqueta-beneficio">Desconto social</span>
               </div>
-              <p class="clinica-endereco">📌 R. Viriato Corrêa, 96 – Parque Res. Laranjeiras, Serra - ES</p>
-              <div class="clinica-meta">
-                <span class="stars">★★★★☆ <strong>4,6</strong></span>
+              <p class="endereco-clinica">📌 R. Viriato Corrêa, 96 – Parque Res. Laranjeiras, Serra - ES</p>
+              <div class="metadados-clinica">
+                <span class="estrelas-avaliacao">★★★★☆ <strong>4,6</strong></span>
                 <span>151 avaliações</span>
-                <span class="tel">📞 (27) 3209-3233</span>
+                <span class="telefone-clinica">📞 (27) 3209-3233</span>
               </div>
-              <span class="clinica-beneficio">✅ Atendimento com valores reduzidos para tutores em vulnerabilidade</span>
+              <span class="texto-beneficio-clinica">✅ Atendimento com valores reduzidos para tutores em vulnerabilidade</span>
             </div>
-            <div class="clinica-acoes">
-              <button class="btn-ligar" onclick="alert('Ligue para (27) 3209-3233 e mencione o Projeto Arca.')">Ligar Agora</button>
-              <button class="btn-whatsapp" onclick="alert('Envie mensagem para (27) 3209-3233 via WhatsApp.')">WhatsApp</button>
+            <div class="acoes-clinica-amiga">
+              <button class="botao-ligar" onclick="alert('Ligue para (27) 3209-3233 e mencione o Projeto Arca.')">Ligar Agora</button>
+              <button class="botao-whatsapp" onclick="alert('Envie mensagem para (27) 3209-3233 via WhatsApp.')">WhatsApp</button>
             </div>
           </div>
 
-          <div class="clinica-item">
-            <div class="clinica-icone">🏥</div>
-            <div class="clinica-info">
-              <div class="clinica-topo">
-                <h3 class="clinica-nome">Clínica Veterinária Colinas Vet</h3>
-                <span class="badge-horario badge-24h">24 horas</span>
-                <span class="badge-beneficio">Castração gratuita</span>
+          <div class="item-clinica-amiga">
+            <div class="icone-clinica">🏥</div>
+            <div class="dados-clinica">
+              <div class="topo-clinica">
+                <h3 class="nome-clinica">Clínica Veterinária Colinas Vet</h3>
+                <span class="etiqueta-horario etiqueta-24h">24 horas</span>
+                <span class="etiqueta-beneficio">Castração gratuita</span>
               </div>
-              <p class="clinica-endereco">📌 R. Monte Gilboa, 18 – Colina de Laranjeiras, Serra - ES</p>
-              <div class="clinica-meta">
-                <span class="stars">★★★★★ <strong>4,9</strong></span>
+              <p class="endereco-clinica">📌 R. Monte Gilboa, 18 – Colina de Laranjeiras, Serra - ES</p>
+              <div class="metadados-clinica">
+                <span class="estrelas-avaliacao">★★★★★ <strong>4,9</strong></span>
                 <span>116 avaliações</span>
-                <span class="tel">📞 (27) 99883-8411</span>
+                <span class="telefone-clinica">📞 (27) 99883-8411</span>
               </div>
-              <span class="clinica-beneficio">✅ Castração gratuita para animais resgatados pelo Projeto Arca</span>
+              <span class="texto-beneficio-clinica">✅ Castração gratuita para animais resgatados pelo Projeto Arca</span>
             </div>
-            <div class="clinica-acoes">
-              <button class="btn-ligar" onclick="alert('Ligue para (27) 99883-8411 e mencione o Projeto Arca.')">Ligar Agora</button>
-              <button class="btn-whatsapp" onclick="alert('Envie mensagem para (27) 99883-8411 via WhatsApp.')">WhatsApp</button>
+            <div class="acoes-clinica-amiga">
+              <button class="botao-ligar" onclick="alert('Ligue para (27) 99883-8411 e mencione o Projeto Arca.')">Ligar Agora</button>
+              <button class="botao-whatsapp" onclick="alert('Envie mensagem para (27) 99883-8411 via WhatsApp.')">WhatsApp</button>
             </div>
           </div>
 
-          <div class="clinica-item">
-            <div class="clinica-icone">🏥</div>
-            <div class="clinica-info">
-              <div class="clinica-topo">
-                <h3 class="clinica-nome">Clínica Veterinária Vida Pet</h3>
-                <span class="badge-horario badge-24h">24 horas</span>
-                <span class="badge-beneficio">Desconto social</span>
+          <div class="item-clinica-amiga">
+            <div class="icone-clinica">🏥</div>
+            <div class="dados-clinica">
+              <div class="topo-clinica">
+                <h3 class="nome-clinica">Clínica Veterinária Vida Pet</h3>
+                <span class="etiqueta-horario etiqueta-24h">24 horas</span>
+                <span class="etiqueta-beneficio">Desconto social</span>
               </div>
-              <p class="clinica-endereco">📌 R. Mario de Andrade, 32 – São Diogo I, Serra - ES</p>
-              <div class="clinica-meta">
-                <span class="stars">★★★★☆ <strong>4,6</strong></span>
+              <p class="endereco-clinica">📌 R. Mario de Andrade, 32 – São Diogo I, Serra - ES</p>
+              <div class="metadados-clinica">
+                <span class="estrelas-avaliacao">★★★★☆ <strong>4,6</strong></span>
                 <span>109 avaliações</span>
-                <span class="tel">📞 (27) 3102-5828</span>
+                <span class="telefone-clinica">📞 (27) 3102-5828</span>
               </div>
-              <span class="clinica-beneficio">✅ Consultas com 50% de desconto para adotantes do Projeto Arca</span>
+              <span class="texto-beneficio-clinica">✅ Consultas com 50% de desconto para adotantes do Projeto Arca</span>
             </div>
-            <div class="clinica-acoes">
-              <button class="btn-ligar" onclick="alert('Ligue para (27) 3102-5828 e mencione o Projeto Arca.')">Ligar Agora</button>
-              <button class="btn-whatsapp" onclick="alert('Envie mensagem para (27) 3102-5828 via WhatsApp.')">WhatsApp</button>
+            <div class="acoes-clinica-amiga">
+              <button class="botao-ligar" onclick="alert('Ligue para (27) 3102-5828 e mencione o Projeto Arca.')">Ligar Agora</button>
+              <button class="botao-whatsapp" onclick="alert('Envie mensagem para (27) 3102-5828 via WhatsApp.')">WhatsApp</button>
             </div>
           </div>
 
-          <div class="clinica-item">
-            <div class="clinica-icone">🏥</div>
-            <div class="clinica-info">
-              <div class="clinica-topo">
-                <h3 class="clinica-nome">CEMA Veterinária</h3>
-                <span class="badge-horario badge-24h">24 horas</span>
-                <span class="badge-beneficio">Desconto social</span>
+          <div class="item-clinica-amiga">
+            <div class="icone-clinica">🏥</div>
+            <div class="dados-clinica">
+              <div class="topo-clinica">
+                <h3 class="nome-clinica">CEMA Veterinária</h3>
+                <span class="etiqueta-horario etiqueta-24h">24 horas</span>
+                <span class="etiqueta-beneficio">Desconto social</span>
               </div>
-              <p class="clinica-endereco">📌 R. Humberto de Campos, 46 – Parque Res. Laranjeiras, Serra - ES</p>
-              <div class="clinica-meta">
-                <span class="stars">★★★★☆ <strong>4,6</strong></span>
+              <p class="endereco-clinica">📌 R. Humberto de Campos, 46 – Parque Res. Laranjeiras, Serra - ES</p>
+              <div class="metadados-clinica">
+                <span class="estrelas-avaliacao">★★★★☆ <strong>4,6</strong></span>
                 <span>278 avaliações</span>
-                <span class="tel">📞 (27) 3068-4455</span>
+                <span class="telefone-clinica">📞 (27) 3068-4455</span>
               </div>
-              <span class="clinica-beneficio">✅ Pós-operatório gratuito e consultas com desconto para resgatados</span>
+              <span class="texto-beneficio-clinica">✅ Pós-operatório gratuito e consultas com desconto para resgatados</span>
             </div>
-            <div class="clinica-acoes">
-              <button class="btn-ligar" onclick="alert('Ligue para (27) 3068-4455 e mencione o Projeto Arca.')">Ligar Agora</button>
-              <button class="btn-whatsapp" onclick="alert('Envie mensagem para (27) 3068-4455 via WhatsApp.')">WhatsApp</button>
+            <div class="acoes-clinica-amiga">
+              <button class="botao-ligar" onclick="alert('Ligue para (27) 3068-4455 e mencione o Projeto Arca.')">Ligar Agora</button>
+              <button class="botao-whatsapp" onclick="alert('Envie mensagem para (27) 3068-4455 via WhatsApp.')">WhatsApp</button>
             </div>
           </div>
 
@@ -440,9 +182,9 @@
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="rodape">
     <p>&copy; 2026 Projeto Arca - Combate à Violência e Proteção Animal. Todos os direitos reservados.</p>
-    <div class="footer-links">
+    <div class="links-rodape">
       <a href="#">Termos de Uso</a> |
       <a href="#">Como Identificar Maus-Tratos</a> |
       <a href="#">Suporte</a>

@@ -6,91 +6,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="/style/style.css">
   <title>Análises - Projeto Arca (ONG)</title>
-  <style>
-    .analise-container {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 3rem 1rem;
-      flex: 1;
-    }
-
-    .analise-card {
-      background-color: #ffffff;
-      padding: 2.5rem;
-      border-radius: 16px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-      width: 100%;
-      max-width: 800px;
-      min-height: 500px;
-      border: 1px solid #e2e8f0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .analise-card h2 {
-      color: var(--primary-blue);
-      margin-bottom: 0.5rem;
-      text-align: center;
-      font-size: 1.8rem;
-    }
-
-    .analise-card>p {
-      color: var(--text-muted);
-      text-align: center;
-      margin-bottom: 2rem;
-      font-size: 0.95rem;
-    }
-  </style>
 </head>
 
-<body class="ong-body">
+<body class="pagina-ong">
 
-  <nav class="navbar">
-    <a href="/ong/homeong.html" class="navbar-brand">Projeto<span>Arca</span></a>
-    <ul class="navbar-menu">
-      <li class="navbar-item"><a href="/ong/homeong.html">Home</a></li>
-      <li class="navbar-item"><a href="/ong/verdenuncias.html">Ver Denúncias</a></li>
-      <li class="navbar-item"><a href="/ong/cadastraradocao.html">Cadastrar Animais</a></li>
-      <li class="navbar-item"><a href="/ong/pedidosadocao.html">Pedidos de Adoção</a></li>
-      <li class="navbar-item"><a href="/ong/analiseong.html" class="nav-active">Análises</a></li>
-      <li class="navbar-item"><a href="/ong/colaboracao.html">Colaborações</a></li>
+  <nav class="barra-navegacao">
+    <a href="/ong/homeong.html" class="logo-navegacao">Projeto<span>Arca</span></a>
+    <ul class="menu-navegacao">
+      <li class="item-navegacao"><a href="/ong/homeong.html">Home</a></li>
+      <li class="item-navegacao"><a href="/ong/verdenuncias.html">Ver Denúncias</a></li>
+      <li class="item-navegacao"><a href="/ong/cadastraradocao.html">Cadastrar Animais</a></li>
+      <li class="item-navegacao"><a href="/ong/pedidosadocao.html">Pedidos de Adoção</a></li>
+      <li class="item-navegacao"><a href="/ong/analiseong.html" class="nav-ativo">Análises</a></li>
+      <li class="item-navegacao"><a href="/ong/colaboracao.html">Colaborações</a></li>
       <li>
-        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+        <button class="botao-sair" onclick="window.location.href='/index.html'">Sair</button>
       </li>
     </ul>
   </nav>
 
-  <main class="main-content">
-    <div class="analise-container">
-      <div class="analise-card">
+  <main class="area-principal">
+    <div class="container-analises">
+      <div class="painel-analises">
         <h2>Painel de Análises</h2>
         <p>Acompanhe os resgates em averiguação e os animais enviados para o processo de adoção.</p>
 
-        <div class="tab-selector">
-          <button class="tab-btn active" onclick="switchTab('resgates', this, 0)">🚨 Resgates em Análise</button>
-          <button class="tab-btn" onclick="switchTab('envios', this, 100)">📦 Animais Enviados para Adoção</button>
-          <div class="glider" id="glider"></div>
+        <div class="seletor-abas">
+          <button class="botao-aba ativo" onclick="trocarAba('resgates', this, 0)">🚨 Resgates em Análise</button>
+          <button class="botao-aba" onclick="trocarAba('envios', this, 100)">📦 Animais Enviados para Adoção</button>
+          <div class="indicador-aba-ativo" id="indicadorAbaAtivo"></div>
         </div>
 
-        <div class="history-content">
-          <div id="section-resgates" class="content-section active">
-            <span class="empty-icon">🔍</span>
-            <p class="empty-message">Nenhum resgate em análise no momento.</p>
+        <div class="area-conteudo-abas">
+          <div id="secao-resgates" class="secao-aba ativo">
+            <span class="icone-lista-vazia">🔍</span>
+            <p class="mensagem-lista-vazia">Nenhum resgate em análise no momento.</p>
           </div>
-
-          <div id="section-envios" class="content-section">
-            <span class="empty-icon">🐾</span>
-            <p class="empty-message">Nenhum animal enviado para adoção no momento.</p>
+          <div id="secao-envios" class="secao-aba">
+            <span class="icone-lista-vazia">🐾</span>
+            <p class="mensagem-lista-vazia">Nenhum animal enviado para adoção no momento.</p>
           </div>
         </div>
       </div>
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="rodape">
     <p>&copy; 2026 Projeto Arca - Combate à Violência e Proteção Animal. Todos os direitos reservados.</p>
-    <div class="footer-links">
+    <div class="links-rodape">
       <a href="#">Manual da ONG</a> |
       <a href="#">Legislação de Proteção Animal</a> |
       <a href="#">Suporte Técnico</a>
@@ -99,5 +62,4 @@
 
   <script src="/javascript/script.js"></script>
 </body>
-
 </html>

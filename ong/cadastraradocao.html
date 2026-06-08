@@ -8,89 +8,92 @@
   <link rel="stylesheet" href="/style/style.css">
 </head>
 
-<body class="ong-body cadastro-page">
+<body class="pagina-ong pagina-cadastro">
 
-  <nav class="navbar">
-    <a href="homeong.html" class="navbar-brand">Projeto<span>Arca</span></a>
-    <ul class="navbar-menu">
-      <li class="navbar-item"><a href="homeong.html">Home</a></li>
-      <li class="navbar-item"><a href="verdenuncias.html">Ver Denúncias</a></li>
-      <li class="navbar-item"><a href="cadastraradocao.html" style="color: #f97316; font-weight: bold;">Cadastrar Animais</a></li>
-      <li class="navbar-item"><a href="pedidosadocao.html">Pedidos de Adoção</a></li>
-      <li class="navbar-item"><a href="analiseong.html">Análises</a></li>
-      <li class="navbar-item"><a href="colaboracao.html">Colaborações</a></li>
+  <nav class="barra-navegacao">
+    <a href="homeong.html" class="logo-navegacao">Projeto<span>Arca</span></a>
+    <ul class="menu-navegacao">
+      <li class="item-navegacao"><a href="homeong.html">Home</a></li>
+      <li class="item-navegacao"><a href="verdenuncias.html">Ver Denúncias</a></li>
+      <li class="item-navegacao"><a href="cadastraradocao.html" style="color: #f97316; font-weight: bold;">Cadastrar Animais</a></li>
+      <li class="item-navegacao"><a href="pedidosadocao.html">Pedidos de Adoção</a></li>
+      <li class="item-navegacao"><a href="analiseong.html">Análises</a></li>
+      <li class="item-navegacao"><a href="colaboracao.html">Colaborações</a></li>
       <li>
-        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+        <button class="botao-sair" onclick="window.location.href='/index.html'">Sair</button>
       </li>
     </ul>
   </nav>
 
-  <main class="main-content">
-    <div class="ong-container">
-      <div class="cadastro-card">
+  <main class="area-principal">
+    <div class="container-ong">
+
+      <div class="painel-cadastro">
         <h2>Cadastrar Animal para Vitrine</h2>
         <p>Insira as informações do animal resgatado para disponibilizá-lo para adoção responsável.</p>
 
         <form onsubmit="alert('Animal cadastrado com sucesso!'); window.location.href='homeong.html'; return false;">
-          <div class="form-group">
-            <label for="nomeAnimal">Nome do Animal</label>
-            <input type="text" id="nomeAnimal" class="form-control" placeholder="Ex: Frederico, Mel, Pipoca" required>
+
+          <div class="grupo-formulario">
+            <label for="nomeDoAnimal">Nome do Animal</label>
+            <input type="text" id="nomeDoAnimal" class="campo-formulario" placeholder="Ex: Frederico, Mel, Pipoca" required>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="especie">Espécie</label>
-              <select id="especie" class="form-control" required>
+          <div class="linha-formulario">
+            <div class="grupo-formulario">
+              <label for="especieAnimal">Espécie</label>
+              <select id="especieAnimal" class="campo-formulario" required>
                 <option value="">Selecione...</option>
                 <option value="cachorro">Cachorro</option>
                 <option value="gato">Gato</option>
               </select>
             </div>
-            <div class="form-group">
-              <label for="idade">Idade Estimada</label>
-              <input type="text" id="idade" class="form-control" placeholder="Ex: 2 anos" required>
+            <div class="grupo-formulario">
+              <label for="idadeAnimal">Idade Estimada</label>
+              <input type="text" id="idadeAnimal" class="campo-formulario" placeholder="Ex: 2 anos" required>
             </div>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="porte">Porte</label>
-              <select id="porte" class="form-control" required>
+          <div class="linha-formulario">
+            <div class="grupo-formulario">
+              <label for="porteAnimal">Porte</label>
+              <select id="porteAnimal" class="campo-formulario" required>
                 <option value="">Selecione...</option>
                 <option value="pequeno">Pequeno</option>
                 <option value="medio">Médio</option>
                 <option value="grande">Grande</option>
               </select>
             </div>
-            <div class="form-group">
-              <label for="temperamento">Temperamento</label>
-              <input type="text" id="temperamento" class="form-control" placeholder="Ex: Dócil" required>
+            <div class="grupo-formulario">
+              <label for="temperamentoAnimal">Temperamento</label>
+              <input type="text" id="temperamentoAnimal" class="campo-formulario" placeholder="Ex: Dócil" required>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="historico">Histórico / Observações</label>
-            <textarea id="historico" class="form-control" placeholder="Condições do resgate..."></textarea>
+          <div class="grupo-formulario">
+            <label for="historicoAnimal">Histórico / Observações</label>
+            <textarea id="historicoAnimal" class="campo-formulario" placeholder="Condições do resgate..."></textarea>
           </div>
 
-          <div class="form-group">
+          <div class="grupo-formulario">
             <label>Foto do Animal</label>
-            <div class="upload-container" onclick="document.getElementById('fileInput').click()">
+            <div class="area-upload" onclick="document.getElementById('inputFotoAnimal').click()">
               <span>📷</span>
               <p>Clique aqui para selecionar a foto do pet</p>
-              <input type="file" id="fileInput" accept="image/*" style="display: none;" required>
+              <input type="file" id="inputFotoAnimal" accept="image/*" style="display: none;" required>
             </div>
           </div>
 
-          <button type="submit" class="btn-enviar-analise">Enviar para Análise</button>
+          <button type="submit" class="botao-enviar-para-analise">Enviar para Análise</button>
         </form>
       </div>
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="rodape">
     <p>&copy; 2026 Projeto Arca - Combate à Violência e Proteção Animal. Todos os direitos reservados.</p>
   </footer>
+
   <script src="/javascript/script.js"></script>
 </body>
 

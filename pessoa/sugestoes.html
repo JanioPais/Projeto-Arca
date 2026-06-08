@@ -8,64 +8,63 @@
   <title>Enviar Sugestões - Projeto Arca</title>
 </head>
 
-<body class="sugestoes-body">
+<body class="pagina-sugestoes">
 
-  <nav class="navbar">
-    <a href="/pessoa/homepessoa.html" class="navbar-brand">Projeto<span>Arca</span></a>
-    <ul class="navbar-menu">
-      <li class="navbar-item"><a href="homepessoa.html">Home</a></li>
-      <li class="navbar-item"><a href="denunciar.html" style="color: #f97316; font-weight: bold;">Denunciar</a></li>
-      <li class="navbar-item"><a href="adotar.html">Adotar</a></li>
-      <li class="navbar-item"><a href="historico.html">Histórico de Denúncias e Adoções</a></li>
-      <li class="navbar-item"><a href="clinicasamigas.html">Clínicas Amigas</a></li>
-      <li class="navbar-item"><a href="sugestoes.html">Enviar Sugestões</a></li>
+  <nav class="barra-navegacao">
+    <a href="/pessoa/homepessoa.html" class="logo-navegacao">Projeto<span>Arca</span></a>
+    <ul class="menu-navegacao">
+      <li class="item-navegacao"><a href="homepessoa.html">Home</a></li>
+      <li class="item-navegacao"><a href="denunciar.html" style="color: #f97316; font-weight: bold;">Denunciar</a></li>
+      <li class="item-navegacao"><a href="adotar.html">Adotar</a></li>
+      <li class="item-navegacao"><a href="historico.html">Histórico de Denúncias e Adoções</a></li>
+      <li class="item-navegacao"><a href="clinicasamigas.html">Clínicas Amigas</a></li>
+      <li class="item-navegacao"><a href="sugestoes.html">Enviar Sugestões</a></li>
       <li>
-        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+        <button class="botao-sair" onclick="window.location.href='/index.html'">Sair</button>
       </li>
     </ul>
   </nav>
 
-  <main class="main-content croche-container">
-    <div class="sugestoes-container">
-      <div class="sugestoes-card">
-        <h2>Enviar Sugestão</h2>
-        <p>Sua opinião é fundamental para melhorarmos a plataforma e ajudarmos ainda mais animais.</p>
+  <main class="area-principal container-sugestoes">
 
-        <form onsubmit="alert('Obrigado! Sua sugestão foi enviada com sucesso.'); window.location.href='homepessoa.html'; return false;">
+    <div class="painel-sugestoes">
+      <h2>Enviar Sugestão</h2>
+      <p>Sua opinião é fundamental para melhorarmos a plataforma e ajudarmos ainda mais animais.</p>
 
-          <div class="form-group">
-            <label for="nome">Seu Nome Completo</label>
-            <input type="text" id="nome" class="form-control" placeholder="Ex: Maria Souza" required>
-          </div>
+      <form onsubmit="alert('Obrigado! Sua sugestão foi enviada com sucesso.'); window.location.href='homepessoa.html'; return false;">
 
-          <div class="form-group">
-            <label for="email">Seu E-mail de Contato</label>
-            <input type="email" id="email" class="form-control" placeholder="Ex: maria@email.com" required>
-          </div>
+        <div class="grupo-formulario">
+          <label for="nomeRemetente">Seu Nome Completo</label>
+          <input type="text" id="nomeRemetente" class="campo-formulario" placeholder="Ex: Maria Souza" required>
+        </div>
 
-          <div class="form-group">
-            <label for="tipo">Tipo de Mensagem</label>
-            <select id="tipo" class="form-control" required>
-              <option value="">Selecione...</option>
-              <option value="sugestao">Ideia / Sugestão</option>
-              <option value="elogio">Elogio</option>
-              <option value="critica">Crítica ou Reclamação</option>
-              <option value="outro">Outro assunto</option>
-            </select>
-          </div>
+        <div class="grupo-formulario">
+          <label for="emailRemetente">Seu E-mail de Contato</label>
+          <input type="email" id="emailRemetente" class="campo-formulario" placeholder="Ex: maria@email.com" required>
+        </div>
 
-          <div class="form-group">
-            <label for="mensagem">Escreva sua Mensagem</label>
-            <textarea id="mensagem" class="form-control" placeholder="Deixe aqui suas ideias ou comentários detalhados..." required></textarea>
-          </div>
+        <div class="grupo-formulario">
+          <label for="tipoMensagem">Tipo de Mensagem</label>
+          <select id="tipoMensagem" class="campo-formulario" required>
+            <option value="">Selecione...</option>
+            <option value="sugestao">Ideia / Sugestão</option>
+            <option value="elogio">Elogio</option>
+            <option value="critica">Crítica ou Reclamação</option>
+            <option value="outro">Outro assunto</option>
+          </select>
+        </div>
 
-          <button type="submit" class="btn-enviar">Enviar Sugestão</button>
-        </form>
-      </div>
+        <div class="grupo-formulario">
+          <label for="textoDaMensagem">Escreva sua Mensagem</label>
+          <textarea id="textoDaMensagem" class="campo-formulario" placeholder="Deixe aqui suas ideias ou comentários detalhados..." required></textarea>
+        </div>
+
+        <button type="submit" class="botao-enviar-sugestao">Enviar Sugestão</button>
+      </form>
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="rodape">
     <p>&copy; 2026 Projeto Arca - Combate à Violência e Proteção Animal. Todos os direitos reservados.</p>
   </footer>
 

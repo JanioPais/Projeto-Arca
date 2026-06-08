@@ -8,51 +8,53 @@
   <link rel="stylesheet" href="/style/style.css">
 </head>
 
-<body class="history-body">
+<body class="pagina-historico">
 
-  <nav class="navbar">
-    <a href="/pessoa/homepessoa.html" class="navbar-brand">Projeto<span>Arca</span></a>
-    <ul class="navbar-menu">
-      <li class="navbar-item"><a href="/pessoa/homepessoa.html">Home</a></li>
-      <li class="navbar-item"><a href="/pessoa/denunciar.html" style="color: #f97316; font-weight: bold;">Denunciar</a></li>
-      <li class="navbar-item"><a href="/pessoa/adotar.html">Adotar</a></li>
-      <li class="navbar-item"><a href="/pessoa/historico.html">Histórico de Denúncias e Adoções</a></li>
-      <li class="navbar-item"><a href="/pessoa/clinicasamigas.html">Clínicas Amigas</a></li>
-      <li class="navbar-item"><a href="/pessoa/sugestoes.html">Enviar Sugestões</a></li>
+  <nav class="barra-navegacao">
+    <a href="/pessoa/homepessoa.html" class="logo-navegacao">Projeto<span>Arca</span></a>
+    <ul class="menu-navegacao">
+      <li class="item-navegacao"><a href="/pessoa/homepessoa.html">Home</a></li>
+      <li class="item-navegacao"><a href="/pessoa/denunciar.html" style="color: #f97316; font-weight: bold;">Denunciar</a></li>
+      <li class="item-navegacao"><a href="/pessoa/adotar.html">Adotar</a></li>
+      <li class="item-navegacao"><a href="/pessoa/historico.html">Histórico de Denúncias e Adoções</a></li>
+      <li class="item-navegacao"><a href="/pessoa/clinicasamigas.html">Clínicas Amigas</a></li>
+      <li class="item-navegacao"><a href="/pessoa/sugestoes.html">Enviar Sugestões</a></li>
       <li>
-        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+        <button class="botao-sair" onclick="window.location.href='/index.html'">Sair</button>
       </li>
     </ul>
   </nav>
 
-  <main class="main-content history-container">
-    <div class="history-card">
+  <main class="area-principal container-historico">
+
+    <div class="painel-historico">
       <h2>Meu Histórico</h2>
 
-      <div class="tab-selector">
-        <button class="tab-btn active" onclick="switchTab('denuncia', this, 0)">Denúncias</button>
-        <button class="tab-btn" onclick="switchTab('adocao', this, 100)">Adoções</button>
-        <div class="glider" id="glider"></div>
+      <div class="seletor-abas">
+        <button class="botao-aba ativo" onclick="trocarAba('denuncia', this, 0)">Denúncias</button>
+        <button class="botao-aba" onclick="trocarAba('adocao', this, 100)">Adoções</button>
+        <div class="indicador-aba-ativo" id="indicadorAbaAtivo"></div>
       </div>
 
-      <div class="history-content">
-        <div id="section-denuncia" class="content-section active">
-          <span class="empty-icon">📢</span>
-          <p class="empty-message">Não tem nenhuma denúncia feita.</p>
+      <div class="area-conteudo-abas">
+
+        <div id="secao-denuncia" class="secao-aba ativo">
+          <span class="icone-lista-vazia">📢</span>
+          <p class="mensagem-lista-vazia">Não tem nenhuma denúncia feita.</p>
         </div>
 
-        <div id="section-adocao" class="content-section">
-          <span class="empty-icon">🏠</span>
-          <p class="empty-message">Não tem nenhum pedido de adoção feito.</p>
+        <div id="secao-adocao" class="secao-aba">
+          <span class="icone-lista-vazia">🏠</span>
+          <p class="mensagem-lista-vazia">Não tem nenhum pedido de adoção feito.</p>
         </div>
+
       </div>
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="rodape">
     <p>&copy; 2026 Projeto Arca - Combate à Violência e Proteção Animal. Todos os direitos reservados.</p>
   </footer>
-
 
   <script src="/javascript/script.js"></script>
 </body>

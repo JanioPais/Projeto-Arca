@@ -6,355 +6,152 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Colaborações - Projeto Arca (ONG)</title>
   <link rel="stylesheet" href="/style/style.css">
-  <style>
-    .colab-container {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 3rem 1rem;
-      flex: 1;
-    }
-
-    .colab-card {
-      background-color: #ffffff;
-      padding: 2.5rem;
-      border-radius: 16px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-      width: 100%;
-      max-width: 900px;
-      border: 1px solid #e2e8f0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .colab-card h2 {
-      color: var(--primary-blue);
-      margin-bottom: 0.5rem;
-      text-align: center;
-      font-size: 1.8rem;
-    }
-
-    .colab-card>p {
-      color: var(--text-muted);
-      text-align: center;
-      margin-bottom: 2.5rem;
-      font-size: 0.95rem;
-    }
-
-    .lista-clinicas {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .clinica-item {
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 1.4rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .clinica-item:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-    }
-
-    .clinica-icone {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      background-color: #e0f2fe;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      flex-shrink: 0;
-    }
-
-    .clinica-info {
-      flex: 1;
-    }
-
-    .clinica-topo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 5px;
-      flex-wrap: wrap;
-    }
-
-    .clinica-nome {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin: 0;
-    }
-
-    .badge-horario {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 12px;
-    }
-
-    .badge-24h {
-      background-color: #dcfce7;
-      color: #15803d;
-    }
-
-    .badge-comercial {
-      background-color: #fef3c7;
-      color: #d97706;
-    }
-
-    .clinica-endereco {
-      font-size: 0.88rem;
-      color: #64748b;
-      margin-bottom: 4px;
-    }
-
-    .clinica-meta {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .clinica-meta span {
-      font-size: 0.85rem;
-      color: #475569;
-    }
-
-    .clinica-meta .stars {
-      color: #f59e0b;
-    }
-
-    .clinica-meta .tel {
-      color: var(--primary-blue);
-      font-weight: 600;
-    }
-
-    .clinica-acoes {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn-contato {
-      background-color: var(--primary-blue);
-      color: white;
-      border: none;
-      padding: 0.55rem 1.1rem;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: background-color 0.2s;
-      white-space: nowrap;
-    }
-
-    .btn-contato:hover {
-      background-color: #1d4ed8;
-    }
-
-    .btn-parceria {
-      background-color: #16a34a;
-      color: white;
-      border: none;
-      padding: 0.55rem 1.1rem;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: background-color 0.2s;
-      white-space: nowrap;
-      text-align: center;
-    }
-
-    .btn-parceria:hover {
-      background-color: #15803d;
-    }
-
-    .secao-titulo {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #94a3b8;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed #e2e8f0;
-    }
-
-    @media (max-width: 680px) {
-      .clinica-item {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .clinica-acoes {
-        flex-direction: row;
-        width: 100%;
-      }
-
-      .btn-contato,
-      .btn-parceria {
-        flex: 1;
-        text-align: center;
-      }
-    }
-  </style>
 </head>
 
-<body class="ong-body">
+<body class="pagina-ong">
 
-  <nav class="navbar">
-    <a href="homeong.html" class="navbar-brand">Projeto<span>Arca</span></a>
-    <ul class="navbar-menu">
-      <li class="navbar-item"><a href="homeong.html">Home</a></li>
-      <li class="navbar-item"><a href="verdenuncias.html">Ver Denúncias</a></li>
-      <li class="navbar-item"><a href="cadastraradocao.html">Cadastrar Animais</a></li>
-      <li class="navbar-item"><a href="pedidosadocao.html">Pedidos de Adoção</a></li>
-      <li class="navbar-item"><a href="analiseong.html">Análises</a></li>
-      <li class="navbar-item"><a href="colaboracao.html" class="nav-active">Colaborações</a></li>
+  <nav class="barra-navegacao">
+    <a href="homeong.html" class="logo-navegacao">Projeto<span>Arca</span></a>
+    <ul class="menu-navegacao">
+      <li class="item-navegacao"><a href="homeong.html">Home</a></li>
+      <li class="item-navegacao"><a href="verdenuncias.html">Ver Denúncias</a></li>
+      <li class="item-navegacao"><a href="cadastraradocao.html">Cadastrar Animais</a></li>
+      <li class="item-navegacao"><a href="pedidosadocao.html">Pedidos de Adoção</a></li>
+      <li class="item-navegacao"><a href="analiseong.html">Análises</a></li>
+      <li class="item-navegacao"><a href="colaboracao.html" class="nav-ativo">Colaborações</a></li>
       <li>
-        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+        <button class="botao-sair" onclick="window.location.href='/index.html'">Sair</button>
       </li>
     </ul>
   </nav>
 
-  <main class="main-content">
-    <div class="colab-container">
-      <div class="colab-card">
+  <main class="area-principal">
+    <div class="container-colaboracao">
+      <div class="painel-colaboracao">
         <h2>Clínicas Veterinárias Parceiras</h2>
         <p>Clínicas da região de Serra - ES que manifestaram interesse em apoiar resgates e oferecer atendimento facilitado para animais do Projeto Arca.</p>
 
-        <div class="lista-clinicas">
+        <div class="lista-clinicas-parceiras">
 
-          <p class="secao-titulo">📍 Serra - ES — 6 clínicas disponíveis</p>
+          <p class="subtitulo-secao-lista">📍 Serra - ES — 6 clínicas disponíveis</p>
 
-          <div class="clinica-item">
-            <div class="clinica-icone">🏥</div>
-            <div class="clinica-info">
-              <div class="clinica-topo">
-                <h3 class="clinica-nome">Clínica Veterinária Feu Rosa</h3>
-                <span class="badge-horario badge-comercial">Seg–Sáb</span>
+          <div class="item-clinica-parceira">
+            <div class="icone-clinica">🏥</div>
+            <div class="dados-clinica">
+              <div class="topo-clinica">
+                <h3 class="nome-clinica">Clínica Veterinária Feu Rosa</h3>
+                <span class="etiqueta-horario etiqueta-horario-comercial">Seg–Sáb</span>
               </div>
-              <p class="clinica-endereco">📌 R. das Malvas, 02 – Feu Rosa, Serra - ES</p>
-              <div class="clinica-meta">
-                <span class="stars">★★★★★ <strong>5,0</strong></span>
+              <p class="endereco-clinica">📌 R. das Malvas, 02 – Feu Rosa, Serra - ES</p>
+              <div class="metadados-clinica">
+                <span class="estrelas-avaliacao">★★★★★ <strong>5,0</strong></span>
                 <span>182 avaliações</span>
-                <span class="tel">📞 (27) 98847-3211</span>
+                <span class="telefone-clinica">📞 (27) 98847-3211</span>
               </div>
             </div>
-            <div class="clinica-acoes">
-              <button class="btn-contato">Entrar em Contato</button>
-              <button class="btn-parceria">Confirmar Parceria</button>
+            <div class="acoes-clinica-parceira">
+              <button class="botao-entrar-contato" onclick="exibirNotificacao('📞 Contato iniciado com Clínica Feu Rosa!', 'tipo-contato')">Entrar em Contato</button>
+              <button class="botao-confirmar-parceria" onclick="exibirNotificacao('✅ Parceria confirmada com Clínica Feu Rosa!', 'tipo-parceria')">Confirmar Parceria</button>
             </div>
           </div>
 
-          <div class="clinica-item">
-            <div class="clinica-icone">🏥</div>
-            <div class="clinica-info">
-              <div class="clinica-topo">
-                <h3 class="clinica-nome">Pet Medic Clínica Veterinária</h3>
-                <span class="badge-horario badge-24h">24 horas</span>
+          <div class="item-clinica-parceira">
+            <div class="icone-clinica">🏥</div>
+            <div class="dados-clinica">
+              <div class="topo-clinica">
+                <h3 class="nome-clinica">Pet Medic Clínica Veterinária</h3>
+                <span class="etiqueta-horario etiqueta-24h">24 horas</span>
               </div>
-              <p class="clinica-endereco">📌 Av. Jacunem, 144 – Mata da Serra, Serra - ES</p>
-              <div class="clinica-meta">
-                <span class="stars">★★★★★ <strong>4,9</strong></span>
+              <p class="endereco-clinica">📌 Av. Jacunem, 144 – Mata da Serra, Serra - ES</p>
+              <div class="metadados-clinica">
+                <span class="estrelas-avaliacao">★★★★★ <strong>4,9</strong></span>
                 <span>435 avaliações</span>
-                <span class="tel">📞 (27) 99638-6576</span>
+                <span class="telefone-clinica">📞 (27) 99638-6576</span>
               </div>
             </div>
-            <div class="clinica-acoes">
-              <button class="btn-contato">Entrar em Contato</button>
-              <button class="btn-parceria">Confirmar Parceria</button>
+            <div class="acoes-clinica-parceira">
+              <button class="botao-entrar-contato" onclick="exibirNotificacao('📞 Contato iniciado com Pet Medic!', 'tipo-contato')">Entrar em Contato</button>
+              <button class="botao-confirmar-parceria" onclick="exibirNotificacao('✅ Parceria confirmada com Pet Medic!', 'tipo-parceria')">Confirmar Parceria</button>
             </div>
           </div>
 
-          <div class="clinica-item">
-            <div class="clinica-icone">🏥</div>
-            <div class="clinica-info">
-              <div class="clinica-topo">
-                <h3 class="clinica-nome">CEVECAP — Centro Veterinário Capixaba</h3>
-                <span class="badge-horario badge-24h">24 horas</span>
+          <div class="item-clinica-parceira">
+            <div class="icone-clinica">🏥</div>
+            <div class="dados-clinica">
+              <div class="topo-clinica">
+                <h3 class="nome-clinica">CEVECAP — Centro Veterinário Capixaba</h3>
+                <span class="etiqueta-horario etiqueta-24h">24 horas</span>
               </div>
-              <p class="clinica-endereco">📌 R. Viriato Corrêa, 96 – Parque Res. Laranjeiras, Serra - ES</p>
-              <div class="clinica-meta">
-                <span class="stars">★★★★☆ <strong>4,6</strong></span>
+              <p class="endereco-clinica">📌 R. Viriato Corrêa, 96 – Parque Res. Laranjeiras, Serra - ES</p>
+              <div class="metadados-clinica">
+                <span class="estrelas-avaliacao">★★★★☆ <strong>4,6</strong></span>
                 <span>151 avaliações</span>
-                <span class="tel">📞 (27) 3209-3233</span>
+                <span class="telefone-clinica">📞 (27) 3209-3233</span>
               </div>
             </div>
-            <div class="clinica-acoes">
-              <button class="btn-contato">Entrar em Contato</button>
-              <button class="btn-parceria">Confirmar Parceria</button>
+            <div class="acoes-clinica-parceira">
+              <button class="botao-entrar-contato" onclick="exibirNotificacao('📞 Contato iniciado com CEVECAP!', 'tipo-contato')">Entrar em Contato</button>
+              <button class="botao-confirmar-parceria" onclick="exibirNotificacao('✅ Parceria confirmada com CEVECAP!', 'tipo-parceria')">Confirmar Parceria</button>
             </div>
           </div>
 
-          <div class="clinica-item">
-            <div class="clinica-icone">🏥</div>
-            <div class="clinica-info">
-              <div class="clinica-topo">
-                <h3 class="clinica-nome">Clínica Veterinária Colinas Vet</h3>
-                <span class="badge-horario badge-24h">24 horas</span>
+          <div class="item-clinica-parceira">
+            <div class="icone-clinica">🏥</div>
+            <div class="dados-clinica">
+              <div class="topo-clinica">
+                <h3 class="nome-clinica">Clínica Veterinária Colinas Vet</h3>
+                <span class="etiqueta-horario etiqueta-24h">24 horas</span>
               </div>
-              <p class="clinica-endereco">📌 R. Monte Gilboa, 18 – Colina de Laranjeiras, Serra - ES</p>
-              <div class="clinica-meta">
-                <span class="stars">★★★★★ <strong>4,9</strong></span>
+              <p class="endereco-clinica">📌 R. Monte Gilboa, 18 – Colina de Laranjeiras, Serra - ES</p>
+              <div class="metadados-clinica">
+                <span class="estrelas-avaliacao">★★★★★ <strong>4,9</strong></span>
                 <span>116 avaliações</span>
-                <span class="tel">📞 (27) 99883-8411</span>
+                <span class="telefone-clinica">📞 (27) 99883-8411</span>
               </div>
             </div>
-            <div class="clinica-acoes">
-              <button class="btn-contato">Entrar em Contato</button>
-              <button class="btn-parceria">Confirmar Parceria</button>
+            <div class="acoes-clinica-parceira">
+              <button class="botao-entrar-contato" onclick="exibirNotificacao('📞 Contato iniciado com Colinas Vet!', 'tipo-contato')">Entrar em Contato</button>
+              <button class="botao-confirmar-parceria" onclick="exibirNotificacao('✅ Parceria confirmada com Colinas Vet!', 'tipo-parceria')">Confirmar Parceria</button>
             </div>
           </div>
 
-          <div class="clinica-item">
-            <div class="clinica-icone">🏥</div>
-            <div class="clinica-info">
-              <div class="clinica-topo">
-                <h3 class="clinica-nome">Clínica Veterinária Vida Pet</h3>
-                <span class="badge-horario badge-24h">24 horas</span>
+          <div class="item-clinica-parceira">
+            <div class="icone-clinica">🏥</div>
+            <div class="dados-clinica">
+              <div class="topo-clinica">
+                <h3 class="nome-clinica">Clínica Veterinária Vida Pet</h3>
+                <span class="etiqueta-horario etiqueta-24h">24 horas</span>
               </div>
-              <p class="clinica-endereco">📌 R. Mario de Andrade, 32 – São Diogo I, Serra - ES</p>
-              <div class="clinica-meta">
-                <span class="stars">★★★★☆ <strong>4,6</strong></span>
+              <p class="endereco-clinica">📌 R. Mario de Andrade, 32 – São Diogo I, Serra - ES</p>
+              <div class="metadados-clinica">
+                <span class="estrelas-avaliacao">★★★★☆ <strong>4,6</strong></span>
                 <span>109 avaliações</span>
-                <span class="tel">📞 (27) 3102-5828</span>
+                <span class="telefone-clinica">📞 (27) 3102-5828</span>
               </div>
             </div>
-            <div class="clinica-acoes">
-              <button class="btn-contato">Entrar em Contato</button>
-              <button class="btn-parceria">Confirmar Parceria</button>
+            <div class="acoes-clinica-parceira">
+              <button class="botao-entrar-contato" onclick="exibirNotificacao('📞 Contato iniciado com Vida Pet!', 'tipo-contato')">Entrar em Contato</button>
+              <button class="botao-confirmar-parceria" onclick="exibirNotificacao('✅ Parceria confirmada com Vida Pet!', 'tipo-parceria')">Confirmar Parceria</button>
             </div>
           </div>
 
-          <div class="clinica-item">
-            <div class="clinica-icone">🏥</div>
-            <div class="clinica-info">
-              <div class="clinica-topo">
-                <h3 class="clinica-nome">CEMA Veterinária</h3>
-                <span class="badge-horario badge-24h">24 horas</span>
+          <div class="item-clinica-parceira">
+            <div class="icone-clinica">🏥</div>
+            <div class="dados-clinica">
+              <div class="topo-clinica">
+                <h3 class="nome-clinica">CEMA Veterinária</h3>
+                <span class="etiqueta-horario etiqueta-24h">24 horas</span>
               </div>
-              <p class="clinica-endereco">📌 R. Humberto de Campos, 46 – Parque Res. Laranjeiras, Serra - ES</p>
-              <div class="clinica-meta">
-                <span class="stars">★★★★☆ <strong>4,6</strong></span>
+              <p class="endereco-clinica">📌 R. Humberto de Campos, 46 – Parque Res. Laranjeiras, Serra - ES</p>
+              <div class="metadados-clinica">
+                <span class="estrelas-avaliacao">★★★★☆ <strong>4,6</strong></span>
                 <span>278 avaliações</span>
-                <span class="tel">📞 (27) 3068-4455</span>
+                <span class="telefone-clinica">📞 (27) 3068-4455</span>
               </div>
             </div>
-            <div class="clinica-acoes">
-              <button class="btn-contato">Entrar em Contato</button>
-              <button class="btn-parceria">Confirmar Parceria</button>
+            <div class="acoes-clinica-parceira">
+              <button class="botao-entrar-contato" onclick="exibirNotificacao('📞 Contato iniciado com CEMA Veterinária!', 'tipo-contato')">Entrar em Contato</button>
+              <button class="botao-confirmar-parceria" onclick="exibirNotificacao('✅ Parceria confirmada com CEMA Veterinária!', 'tipo-parceria')">Confirmar Parceria</button>
             </div>
           </div>
 
@@ -363,9 +160,9 @@
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="rodape">
     <p>&copy; 2026 Projeto Arca - Combate à Violência e Proteção Animal. Todos os direitos reservados.</p>
-    <div class="footer-links">
+    <div class="links-rodape">
       <a href="#">Manual da ONG</a> |
       <a href="#">Legislação de Proteção Animal</a> |
       <a href="#">Suporte Técnico</a>
@@ -374,5 +171,4 @@
 
   <script src="/javascript/script.js"></script>
 </body>
-
 </html>

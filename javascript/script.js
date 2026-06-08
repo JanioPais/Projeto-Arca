@@ -1,56 +1,44 @@
 function handleLogin(event) {
   event.preventDefault();
 
-  const userType = document.querySelector(
+  const tipoDeConta = document.querySelector(
     'input[name="userType"]:checked',
   ).value;
   const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
+  const senha = document.getElementById("password").value;
 
-  if (!email || !password) {
+  if (!email || !senha) {
     alert("Por favor, preencha todos os campos.");
     return;
   }
 
-  if (userType === "pessoa") {
+  if (tipoDeConta === "pessoa") {
     window.location.href = "/pessoa/homepessoa.html";
-  } else if (userType === "ong") {
+  } else if (tipoDeConta === "ong") {
     window.location.href = "/ong/homeong.html";
   } else {
     alert("Tipo de usuário inválido.");
   }
 }
 
-function openAdoptionModal(nomeAnimal) {
-  document.getElementById("modalAnimalNome").innerText = nomeAnimal;
-  document.getElementById("adoptionModal").style.display = "flex";
+function abrirModalAdocao(nomeAnimal) {
+  document.getElementById("nomeAnimalNoModal").innerText = nomeAnimal;
+  document.getElementById("modalAdocao").style.display = "flex";
 }
 
-function closeAdoptionModal() {
-  document.getElementById("adoptionModal").style.display = "none";
+function fecharModalAdocao() {
+  document.getElementById("modalAdocao").style.display = "none";
 }
 
-function submitAdoption(event) {
+function enviarPedidoAdocao(event) {
   event.preventDefault();
   alert(
     "Seu pedido de adoção foi enviado com sucesso! A ONG responsável entrará em contato em breve.",
   );
-  closeAdoptionModal();
+  fecharModalAdocao();
 }
 
-function switchTab(type, btn, pos) {
-  document
-    .querySelectorAll(".tab-btn")
-    .forEach((b) => b.classList.remove("active"));
-  btn.classList.add("active");
-  document.getElementById("glider").style.transform = `translateX(${pos}%)`;
-  document
-    .querySelectorAll(".content-section")
-    .forEach((s) => s.classList.remove("active"));
-  document.getElementById("section-" + type).classList.add("active");
-}
-
-const pedidosData = [
+const listaCandidatosAdocao = [
   {
     nome: "Mariana Souza",
     idade: "28 anos",
@@ -126,45 +114,52 @@ const pedidosData = [
   },
 ];
 
-function carregarPedidos() {
-  const container = document.getElementById("containerPedidos");
-  if (!container) return;
-  container.innerHTML = "";
-  pedidosData.forEach((pedido, index) => {
-    container.innerHTML += `
-      <div class="pedido-item">
-        <div class="pedido-info">
-          <h3>${pedido.nome}, ${pedido.idade}</h3>
-          <p>📍 Localização: ${pedido.regiao}</p>
-          <span class="badge-animal">Interesse em adotar: ${pedido.animal}</span>
+function carregarListaDePedidos() {
+  const areaDePedidos = document.getElementById("areaPedidosAdocao");
+  if (!areaDePedidos) return;
+
+  areaDePedidos.innerHTML = "";
+
+  listaCandidatosAdocao.forEach(function (candidato, indice) {
+    areaDePedidos.innerHTML += `
+      <div class="item-pedido-adocao">
+        <div class="info-candidato">
+          <h3>${candidato.nome}, ${candidato.idade}</h3>
+          <p>📍 Localização: ${candidato.regiao}</p>
+          <span class="etiqueta-animal-desejado">Interesse em adotar: ${candidato.animal}</span>
         </div>
         <div>
-          <button class="btn-ver-pedido" onclick="openPedidoModal(${index})">Visualizar Formulário</button>
+          <button class="botao-visualizar-pedido" onclick="abrirModalPedido(${indice})">Visualizar Formulário</button>
         </div>
       </div>`;
   });
 }
 
-function openPedidoModal(index) {
-  const dados = pedidosData[index];
-  document.getElementById("modalCandidatoInfo").innerHTML = `
-    <strong>Candidato(a):</strong> ${dados.nome} (${dados.idade})<br>
-    <strong>Região:</strong> ${dados.regiao}<br>
-    <strong>Pet escolhido:</strong> ${dados.animal}`;
-  document.getElementById("respResidencia").innerText = dados.residencia;
-  document.getElementById("respOutrosPets").innerText = dados.outrosPets;
-  document.getElementById("respTempo").innerText = dados.tempo;
-  document.getElementById("respMotivacao").innerText = dados.motivacao;
-  document.getElementById("respAcordo").innerText = dados.acordo;
-  document.getElementById("pedidoModal").style.display = "flex";
+function abrirModalPedido(indiceCandidato) {
+  const candidato = listaCandidatosAdocao[indiceCandidato];
+
+  document.getElementById("cabecalhoModalCandidato").innerHTML = `
+    <strong>Candidato(a):</strong> ${candidato.nome} (${candidato.idade})<br>
+    <strong>Região:</strong> ${candidato.regiao}<br>
+    <strong>Pet escolhido:</strong> ${candidato.animal}`;
+
+  document.getElementById("respostaResidencia").innerText =
+    candidato.residencia;
+  document.getElementById("respostaOutrosPets").innerText =
+    candidato.outrosPets;
+  document.getElementById("respostaTempo").innerText = candidato.tempo;
+  document.getElementById("respostaMotivacao").innerText = candidato.motivacao;
+  document.getElementById("respostaAcordo").innerText = candidato.acordo;
+
+  document.getElementById("modalPedido").style.display = "flex";
 }
 
-function closePedidoModal() {
-  document.getElementById("pedidoModal").style.display = "none";
+function fecharModalPedido() {
+  document.getElementById("modalPedido").style.display = "none";
 }
 
-function processarForm(status) {
-  if (status === "aprovado") {
+function processarDecisaoCandidato(decisao) {
+  if (decisao === "aprovado") {
     alert(
       "Formulário pré-aprovado! Entraremos em contato com o candidato para agendar a entrevista.",
     );
@@ -173,35 +168,72 @@ function processarForm(status) {
       "Pedido recusado. O candidato será notificado de forma cordial via e-mail.",
     );
   }
-  closePedidoModal();
+  fecharModalPedido();
 }
 
-function openDenunciaModal() {
-  document.getElementById("denunciaModal").style.display = "flex";
+function abrirModalDenuncia() {
+  document.getElementById("modalDenuncia").style.display = "flex";
 }
 
-function closeDenunciaModal() {
-  document.getElementById("denunciaModal").style.display = "none";
+function fecharModalDenuncia() {
+  document.getElementById("modalDenuncia").style.display = "none";
 }
 
-function atenderDenuncia() {
+function marcarDenunciaComoAtendida() {
   alert("Status atualizado!");
-  closeDenunciaModal();
+  fecharModalDenuncia();
+}
+
+function trocarAba(tipo, botao, posicao) {
+  document.querySelectorAll(".botao-aba").forEach(function (b) {
+    b.classList.remove("ativo");
+  });
+  botao.classList.add("ativo");
+
+  document.getElementById("indicadorAbaAtivo").style.transform =
+    `translateX(${posicao}%)`;
+
+  document.querySelectorAll(".secao-aba").forEach(function (s) {
+    s.classList.remove("ativo");
+  });
+  document.getElementById("secao-" + tipo).classList.add("ativo");
+}
+
+function exibirNotificacao(mensagem, tipo) {
+  let notificacao = document.getElementById("notificacaoFlutuante");
+  if (!notificacao) {
+    notificacao = document.createElement("div");
+    notificacao.id = "notificacaoFlutuante";
+    notificacao.className = "notificacao-flutuante";
+    document.body.appendChild(notificacao);
+  }
+
+  notificacao.classList.remove("tipo-contato", "tipo-parceria", "visivel");
+  notificacao.classList.add(tipo);
+  notificacao.textContent = mensagem;
+
+  setTimeout(function () {
+    notificacao.classList.add("visivel");
+  }, 10);
+
+  setTimeout(function () {
+    notificacao.classList.remove("visivel");
+  }, 3000);
 }
 
 window.onclick = function (event) {
-  const adoptionModal = document.getElementById("adoptionModal");
-  if (adoptionModal && event.target === adoptionModal) closeAdoptionModal();
+  const modalAdocao = document.getElementById("modalAdocao");
+  if (modalAdocao && event.target === modalAdocao) fecharModalAdocao();
 
-  const pedidoModal = document.getElementById("pedidoModal");
-  if (pedidoModal && event.target === pedidoModal) closePedidoModal();
+  const modalPedido = document.getElementById("modalPedido");
+  if (modalPedido && event.target === modalPedido) fecharModalPedido();
 
-  const denunciaModal = document.getElementById("denunciaModal");
-  if (denunciaModal && event.target === denunciaModal) closeDenunciaModal();
+  const modalDenuncia = document.getElementById("modalDenuncia");
+  if (modalDenuncia && event.target === modalDenuncia) fecharModalDenuncia();
 };
 
 document.addEventListener("DOMContentLoaded", function () {
-  if (document.getElementById("containerPedidos")) {
-    carregarPedidos();
+  if (document.getElementById("areaPedidosAdocao")) {
+    carregarListaDePedidos();
   }
 });

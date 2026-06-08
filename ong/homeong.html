@@ -8,67 +8,70 @@
   <title>Painel Administrativo ONG - Projeto Arca</title>
 </head>
 
-<body class="home-body">
+<body class="pagina-home">
 
-  <nav class="navbar">
-    <a href="#" class="navbar-brand">Projeto<span>Arca</span></a>
-    <ul class="navbar-menu">
-      <li class="navbar-item"><a href="#" class="nav-active">Home</a></li>
-      <li class="navbar-item"><a href="/ong/verdenuncias.html">Ver Denúncias</a></li>
-      <li class="navbar-item"><a href="/ong/cadastraradocao.html">Cadastrar Animais</a></li>
-      <li class="navbar-item"><a href="/ong/pedidosadocao.html">Pedidos de Adoção</a></li>
-      <li class="navbar-item"><a href="/ong/analiseong.html">Análises</a></li>
-      <li class="navbar-item"><a href="/ong/colaboracao.html">Colaborações</a></li>
+  <nav class="barra-navegacao">
+    <a href="#" class="logo-navegacao">Projeto<span>Arca</span></a>
+    <ul class="menu-navegacao">
+      <li class="item-navegacao"><a href="#" class="nav-ativo">Home</a></li>
+      <li class="item-navegacao"><a href="/ong/verdenuncias.html">Ver Denúncias</a></li>
+      <li class="item-navegacao"><a href="/ong/cadastraradocao.html">Cadastrar Animais</a></li>
+      <li class="item-navegacao"><a href="/ong/pedidosadocao.html">Pedidos de Adoção</a></li>
+      <li class="item-navegacao"><a href="/ong/analiseong.html">Análises</a></li>
+      <li class="item-navegacao"><a href="/ong/colaboracao.html">Colaborações</a></li>
       <li>
-        <button class="btn-logout" onclick="window.location.href='/index.html'">Sair</button>
+        <button class="botao-sair" onclick="window.location.href='/index.html'">Sair</button>
       </li>
     </ul>
   </nav>
 
-  <main class="main-content">
-    <section class="hero-section" style="background: linear-gradient(135deg, #0f172a 0%, var(--primary-blue) 100%);">
+  <main class="area-principal">
+
+    <section class="secao-destaque" style="background: linear-gradient(135deg, #0f172a 0%, var(--azul-primario) 100%);">
       <h1>Gestão e Resgate <span>Institucional</span></h1>
       <p>Gerencie denúncias recebidas da comunidade, atualize a lista de animais resgatados para adoção e organize redes de apoio com colaboradores.</p>
-      <a href="/ong/cadastraradocao.html" class="btn-cta" style="background-color: #16a34a;">Cadastrar Animal para Adoção</a>
+      <a href="/ong/cadastraradocao.html" class="botao-acao-principal" style="background-color: #16a34a;">Cadastrar Animal para Adoção</a>
     </section>
 
-    <section class="content-container">
-      <h2 class="section-title">Painel de Controle de Casos</h2>
+    <section class="container-conteudo">
+      <h2 class="titulo-secao">Painel de Controle de Casos</h2>
 
-      <div class="cards-grid">
-        <div class="card">
-          <span class="card-badge" style="background-color: #ef4444; color: white;">Novas Denúncias</span>
-          <div class="card-body">
-            <h3 class="card-title">Casos Pendentes de Averiguação</h3>
-            <p class="card-text">Existem <strong>1 nova(s) denúncia(s)</strong> de maus-tratos reportadas na sua região. Verifique os dados, fotos e endereços enviados.</p>
-            <a href="/ong/verdenuncias.html" class="card-link" style="color: #ef4444;">Analisar Caso (1) →</a>
+      <div class="grade-cards">
+
+        <div class="card-informacao">
+          <span class="etiqueta-card" style="background-color: #ef4444; color: white;">Novas Denúncias</span>
+          <div class="corpo-card">
+            <h3 class="titulo-card">Casos Pendentes de Averiguação</h3>
+            <p class="texto-card">Existem <strong>1 nova(s) denúncia(s)</strong> de maus-tratos reportadas na sua região. Verifique os dados, fotos e endereços enviados.</p>
+            <a href="/ong/verdenuncias.html" class="link-card" style="color: #ef4444;">Analisar Caso (1) →</a>
           </div>
         </div>
 
-        <div class="card">
-          <span class="card-badge" style="background-color: var(--accent-yellow);">Adoções</span>
-          <div class="card-body">
-            <h3 class="card-title">Animais em Processo de Adoção</h3>
-            <p class="card-text">Há <strong>5 formulários de adoção</strong> preenchidos por cidadãos aguardando a entrevista ou triagem da sua equipe.</p>
-            <a href="/ong/pedidosadocao.html" class="card-link">Ver Candidatos →</a>
+        <div class="card-informacao">
+          <span class="etiqueta-card" style="background-color: var(--amarelo-destaque);">Adoções</span>
+          <div class="corpo-card">
+            <h3 class="titulo-card">Animais em Processo de Adoção</h3>
+            <p class="texto-card">Há <strong>5 formulários de adoção</strong> preenchidos por cidadãos aguardando a entrevista ou triagem da sua equipe.</p>
+            <a href="/ong/pedidosadocao.html" class="link-card">Ver Candidatos →</a>
           </div>
         </div>
 
-        <div class="card">
-          <span class="card-badge" style="background-color: var(--secondary-blue); color: white;">Parcerias</span>
-          <div class="card-body">
-            <h3 class="card-title">Mensagens de Colaboradores</h3>
-            <p class="card-text">Acesse propostas de clínicas veterinárias, lares temporários e doadores interessados em apoiar os resgates financeiramente.</p>
-            <a href="/ong/colaboracao.html" class="card-link">Ver Colaborações →</a>
+        <div class="card-informacao">
+          <span class="etiqueta-card" style="background-color: var(--azul-secundario); color: white;">Parcerias</span>
+          <div class="corpo-card">
+            <h3 class="titulo-card">Mensagens de Colaboradores</h3>
+            <p class="texto-card">Acesse propostas de clínicas veterinárias, lares temporários e doadores interessados em apoiar os resgates financeiramente.</p>
+            <a href="/ong/colaboracao.html" class="link-card">Ver Colaborações →</a>
           </div>
         </div>
+
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="rodape">
     <p>&copy; 2026 Projeto Arca - Painel de Controle Institucional. Todos os direitos reservados.</p>
-    <div class="footer-links">
+    <div class="links-rodape">
       <a href="#">Manual da ONG</a> |
       <a href="#">Legislação de Proteção Animal</a> |
       <a href="#">Suporte Técnico</a>

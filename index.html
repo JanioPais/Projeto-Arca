@@ -8,43 +8,47 @@
   <title>Projeto Arca</title>
 </head>
 
-<body class="login-body">
-  <div class="login-container">
-    <div class="login-header">
+
+<body class="pagina-login">
+
+
+  <div class="caixa-login">
+    <div class="cabecalho-login">
       <h2>Projeto Arca</h2>
       <p>Selecione o tipo de conta e faça seu login</p>
     </div>
 
-    <form id="loginForm" onsubmit="handleLogin(event)">
-      <div class="user-type-selector">
-        <label class="radio-label">
+    <form id="formularioLogin" onsubmit="handleLogin(event)">
+
+      <div class="seletor-tipo-usuario">
+        <label class="rotulo-radio">
           <input type="radio" name="userType" value="pessoa" checked>
-          <span class="radio-custom">Sou Pessoa</span>
+          <span class="aparencia-radio">Sou Pessoa</span>
         </label>
-        <label class="radio-label">
+        <label class="rotulo-radio">
           <input type="radio" name="userType" value="ong">
-          <span class="radio-custom">Sou ONG</span>
+          <span class="aparencia-radio">Sou ONG</span>
         </label>
       </div>
 
-      <div class="input-group">
+      <div class="grupo-campo">
         <label for="email">E-mail</label>
         <input type="email" id="email" placeholder="exemplo@email.com" required>
       </div>
 
-      <div class="input-group">
-        <label for="password">Senha</label>
+      <div class="grupo-campo">
+        <label for="senha">Senha</label>
         <input type="password" id="password" placeholder="••••••••" required>
       </div>
 
-      <div class="login-options">
-        <label class="remember-me">
+      <div class="opcoes-login">
+        <label class="rotulo-lembrar">
           <input type="checkbox"> Lembrar-me
         </label>
-        <a href="#" class="forgot-password">Esqueceu a senha?</a>
+        <a href="#" class="link-esqueci-senha">Esqueceu a senha?</a>
       </div>
 
-      <button type="submit" class="btn-submit">Entrar</button>
+      <button type="submit" class="botao-entrar">Entrar</button>
     </form>
   </div>
 
